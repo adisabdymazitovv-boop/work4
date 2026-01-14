@@ -1,0 +1,150 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body{
+  font-family: Arial, sans-serif;
+  background: #0b1220;
+  color: #e5e7eb;
+}
+
+/* контейнер = ограничение ширины */
+.container{
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Шапка */
+.header{
+  padding: 60px 0;
+  background: linear-gradient(135deg, #111827, #0b1220);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ВОТ ОНО — FLEXBOX */
+.header__content{
+  display: flex;              /* делаем flex */
+  align-items: center;        /* выравнивание по вертикали */
+  justify-content: space-between; /* раздвигаем в стороны */
+  gap: 30px;                  /* расстояние между колонками */
+}
+
+.title{
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.subtitle{
+  opacity: 0.85;
+  max-width: 520px;
+  margin-bottom: 20px;
+}
+
+/* Кнопки в ряд — тоже flex */
+.buttons{
+  display: flex;
+  gap: 12px;
+}
+
+/* кнопка */
+.btn{
+  padding: 12px 20px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  background: #3b82f6;
+  color: white;
+  font-size: 16px;
+  transition: 0.25s;
+}
+
+.btn:hover{
+  transform: translateY(-2px);
+  background: #22c55e;
+}
+
+.btn--ghost{
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.25);
+}
+
+.btn--ghost:hover{
+  border-color: rgba(34,197,94,0.9);
+  background: rgba(34,197,94,0.12);
+}
+
+/* Правый блок */
+.hero-box{
+  width: 260px;
+  height: 180px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.10);
+  display: flex;
+  flex-direction: column;  /* элементы сверху вниз */
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.hero-circle{
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: #8b5cf6;
+}
+
+/* карточки */
+.main{
+  padding: 30px 0;
+  display: flex;     /* снова flex */
+  gap: 20px;
+}
+
+.card{
+  flex: 1; /* карточки делят место поровну */
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 20px;
+  padding: 20px;
+  transition: 0.25s;
+}
+
+.card:hover{
+  transform: translateY(-6px);
+  border-color: rgba(59,130,246,0.6);
+}
+/* ✅ АДАПТИВ ДЛЯ ТЕЛЕФОНА */
+@media (max-width: 768px) {
+
+  /* верхний блок: было в ряд — станет столбиком */
+  .header__content{
+    flex-direction: column;
+    text-align: center;
+  }
+
+  /* правый блок (hero) сделаем шире */
+  .hero-box{
+    width: 100%;
+    max-width: 380px;
+  }
+
+  /* кнопки по центру */
+  .buttons{
+    justify-content: center;
+    flex-wrap: wrap; /* если 2-3 кнопки, они перенесутся */
+  }
+
+  /* карточки: было 3 в ряд — станет столбиком */
+  .main{
+    flex-direction: column;
+  }
+
+  /* немного уменьшим заголовок */
+  .title{
+    font-size: 30px;
+  }
+}
